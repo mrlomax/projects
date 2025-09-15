@@ -24,7 +24,6 @@ def verify_card_number (card_number: str) -> bool:
     for digit in odd_digits:
         sum_of_odd_digits += int(digit)
     
-    
     for digit in even_digits:
         number = int(digit) * 2
         if number >= 10:
