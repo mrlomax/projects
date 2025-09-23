@@ -1,22 +1,48 @@
 # CamelCase to Snake Case Converter
 
-This is a Python script I wrote to convert strings from `PascalCase` or `camelCase` into `snake_case`. This project served as a practical exercise to understand and implement Python's list comprehensions.
+This is a Python script I wrote to convert strings from `PascalCase` or `camelCase` into `snake_case`. This project served as a practical exercise to understand and implement Python's powerful list comprehensions by refactoring a traditional `for` loop.
 
 
 
-## Learning Journey
+## What I Learned
 
-The main goal of this project was to understand and contrast two different ways of building lists in Python. I approached the problem in two phases:
+This project was a practical exercise in understanding different ways to construct lists in Python. My learning focused on:
 
-1.  **The `for` loop Method:** I first built the converter using a traditional `for` loop. This involved iterating through the input string and using conditional logic to build a new list of characters with the `.append()` method. This approach established the core logic.
+- **The `for` loop Method:** First, implementing the program with a traditional `for` loop. This approach establishes the core logic by iterating through the string and using `.append()` to build a new list step-by-step.
 
-2.  **Refactoring with List Comprehension:** I then refactored the solution to use a **list comprehension**. This allowed me to achieve the exact same result in a single, more concise, and "Pythonic" line of code, creating the new list without an explicit loop or `.append()`.
+  **_Before (Using a `for` loop):_**
+  ```python
+  def convert_to_snake_case_loop(text: str) -> str:
+      snake_cased_char_list = []
+      for char in text:
+          if char.isupper():
+              converted_character = '_' + char.lower()
+              snake_cased_char_list.append(converted_character)
+          else:
+              snake_cased_char_list.append(char)
+      snake_cased_string = ''.join(snake_cased_char_list)
+      clean_snake_cased_string = snake_cased_string.strip('_')
+      return clean_snake_cased_string
+  ```
+
+- **List Comprehension:** Then, refactoring the loop into a single, more concise **list comprehension**. This achieves the same result by combining the iteration and conditional logic into one expressive line of code.
+
+  **_After (Using a List Comprehension):_**
+  ```python
+  def convert_to_snake_case(pascal_or_camel_cased_string: str) -> str:
+      """Converts pascal or camel cased strings to snake case"""
+      snake_cased_char_list = [
+          '_' + char.lower() if char.isupper() else char
+          for char in pascal_or_camel_cased_string
+      ]
+      return ''.join(snake_cased_char_list).strip('_')
+  ```
 
 ## Features
 
 - Converts strings from `PascalCase` to `snake_case` (e.g., `MyVariableName` -> `my_variable_name`).
 - Converts strings from `camelCase` to `snake_case` (e.g., `myVariableName` -> `my_variable_name`).
-- Demonstrates both a traditional `for` loop implementation and a more concise list comprehension solution.
+- Demonstrates a refactoring from a multi-line `for` loop to a single, concise list comprehension.
 
 ## Requirements
 
@@ -35,6 +61,11 @@ This will run the `main()` function and produce the following output:
 ```
 a_long_and_complex_string
 ```
+
+## Code Overview
+
+- **`convert_to_snake_case`**: The main function that contains the list comprehension logic to convert a `PascalCase` or `camelCase` string into `snake_case`.
+- **`main`**: A simple execution block that demonstrates the function's usage with an example string and prints the result.
 
 ## Technologies Used
 
