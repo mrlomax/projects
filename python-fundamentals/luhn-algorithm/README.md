@@ -42,3 +42,4 @@ VALID!
 ## Technologies Used
 
 - **Language:** Python 3
+- **Key Concepts:** Algorithmic Logic, String Manipulation, Slicing, Modulo Arithmetic
